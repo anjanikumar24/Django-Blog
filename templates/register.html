@@ -1,0 +1,61 @@
+{% load static %}
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0"> <!-- Responsive meta -->
+    <title>Register</title>
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600&display=swap" rel="stylesheet">
+    <link href="https://getbootstrap.com/docs/4.0/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link rel="stylesheet" href="{% static 'css/register.css' %}">
+</head>
+<body>
+
+<div class="register-container container">
+    <div class="row justify-content-center align-items-center min-vh-100">
+        <div class="col-12 col-md-10">
+            <h2>Create Account</h2>
+            <p class="subtitle">Join our blog community</p>
+
+            <form action="{% url 'user_register_form' %}" method="post">
+                {% csrf_token %}
+
+                <div class="input-box">
+                    <label>Name</label>
+                    <input type="text" name="username" placeholder="Enter Your Name" required>
+                </div>
+
+                <div class="input-box">
+                    <label>Email</label>
+                    <input type="email" name="email" placeholder="Enter email" required>
+                </div>
+
+                <div class="input-box">
+                    <label>Password</label>
+                    <input type="password" name="password" placeholder="Enter password" required>
+                </div>
+
+                <button type="submit">Register</button>
+
+                {% if messages %}
+                  {% for message in messages %}
+                    <div class="alert alert-warning mt-2">
+                      {{ message }}
+                    </div>
+                  {% endfor %}
+                {% endif %}
+
+                <p class="login-link">
+                    Already have an account? <a href="{% url 'user_login_form' %}">Login</a>
+                </p>
+                <p class="login-link">
+                    <a href="{% url 'home' %}">Back To Home Page</a>
+                </p>
+            </form>
+        </div>
+    </div>
+</div>
+
+</body>
+</html>

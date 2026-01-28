@@ -1,0 +1,26 @@
+{% extends "base.html" %}
+
+{% block content %} 
+<h3 class="text-uppercase text-warning" style="letter-spacing:2px;">{{category.category_name}} Post</h3>
+  <div class="row mb-2">
+    {% if posts %}
+    {% for post in posts %}
+    <div class="col-md-6">
+      <div class="card border-0" >
+        <div class="card-body">
+          <h3><a class="text-dark" href="{% url 'one_blog' post.slug %}">{{post.title}}</a></h3>
+          <small class="mb-1 text-muted">{{post.updated_at | timesince}} | {{post.author}}</small>
+          <p class="short_description"> {{post.short_description}}</p>
+          <p class="card-text">{{post.blog_body}}</p>
+        </div>
+      </div>
+    </div>
+    {% endfor %}
+    {% else %}
+    <div>
+      <h4>No Post Found....</h4>
+    </div>
+    {% endif %}
+  </div>
+
+{% endblock %}

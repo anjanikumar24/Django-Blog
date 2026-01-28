@@ -1,0 +1,120 @@
+{% extends "dashboard/dashboard_base.html" %}
+
+{% block dashboardcontent %}
+
+<div class="container">
+    <div class="row justify-content-center">
+        <div class="col-md-8">
+
+            <div class="card p-4">
+                <h4 class="mb-4">Add New Blog</h4>
+                {% if messages %}
+    <div class="container mt-3">
+        {% for message in messages %}
+            <div class="alert alert-{{ message.tags }} alert-dismissible fade show" role="alert">
+                {{ message }}
+            </div>
+            </div>
+        {% endfor %}
+    </div>
+    {% endif %}
+
+                <form method="POST" enctype="multipart/form-data">
+                    {% csrf_token %}
+
+                    <!-- Blog Title -->
+                    <div class="form-group">
+                        <label>Blog Title</label>
+                        <input 
+                            type="text" 
+                            name="title" 
+                            class="form-control" 
+                            placeholder="Enter Blog Title"
+                            required
+                        >
+                    </div>
+
+                    <!-- Blog Category -->
+                    <div class="form-group">
+                        <label>Blog Category</label>
+                        <select name="category" class="form-control" required>
+                            <option value="">-- Select Category --</option>
+                            {% for cat in categories %}
+                                <option value="{{ cat.id }}">{{ cat.category_name }}</option>
+                            {% endfor %}
+                        </select>
+                    </div>
+
+                    <!-- Blog Image -->
+                    <div class="form-group">
+                        <label>Blog Image</label>
+                        <input 
+                            type="file" 
+                            name="image" 
+                            class="form-control-file"
+                            accept="image/*"
+                        >
+                    </div>
+
+                    <!-- Short Description -->
+                    <div class="form-group">
+                        <label>Short Description</label>
+                        <textarea 
+                            name="short_description" 
+                            class="form-control" 
+                            rows="3"
+                            placeholder="Enter short description"
+                            required
+                        ></textarea>
+                    </div>
+
+                    <!-- Blog Body -->
+                    <div class="form-group">
+                        <label>Blog Content</label>
+                        <textarea 
+                            name="body" 
+                            class="form-control" 
+                            rows="6"
+                            placeholder="Write full blog content here..."
+                            required
+                        ></textarea>
+                    </div>
+
+                    <!-- Is Featured -->
+                    <div class="form-group">
+                        <label>Is Featured?</label><br>
+
+                        <div class="form-check form-check-inline">
+                            <input class="form-check-input" type="radio" name="is_featured" value="True" checked>
+                            <label class="form-check-label">Yes</label>
+                        </div>
+
+                        <div class="form-check form-check-inline">
+                            <input class="form-check-input" type="radio" name="is_featured" value="False">
+                            <label class="form-check-label">No</label>
+                        </div>
+                    </div>
+
+                    <!-- Buttons -->
+                    <div class="mt-4">
+                        <button type="submit" class="btn btn-warning">
+                            <i class="fas fa-plus"></i> Add Blog
+                        </button>
+
+                        <a href="{% url 'dashboard_blog' %}" class="btn btn-secondary ml-2">
+                            Back
+                        </a>
+                    </div>
+
+                </form>
+
+            </div>
+
+        </div>
+    </div>
+
+
+
+</div>
+
+{% endblock %}

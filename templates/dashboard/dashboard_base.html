@@ -1,0 +1,94 @@
+{% load static %}
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Editor Dashboard</title>
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+
+    <link href="https://getbootstrap.com/docs/4.0/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css?family=Playfair+Display:700,900" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/5.15.4/css/all.min.css">
+
+    <link href="{% static 'css/dashboard.css' %}" rel="stylesheet">
+</head>
+
+<body>
+<div class="container-fluid">
+
+    <!-- ===== TOP NAV (MOBILE + LAPTOP SAME) ===== -->
+    <div class="row bg-dark text-white py-4 align-items-center">
+
+        <!-- Brand -->
+        <div class="col-12 mb-2 mb-md-0 text-center">
+            <h4 style="
+       font-family: 'Merriweather', serif;
+        font-weight: 700;
+        letter-spacing: 1px;
+    ">Anjani Blog</h4>
+        </div>
+
+        <!-- Links -->
+        <div class="col-12">
+            <div class="row text-md-center">
+
+                <div class="col-12 col-md-2">
+                    <a href="{% url 'dashboard' %}"
+                       class="text-white d-block {% if request.path == '/dashboard/' %}font-weight-bold{% endif %}">
+                        Dashboard
+                    </a>
+                </div>
+                {% if perms.auth.view_user %}
+                <div class="col-12  col-md-2">
+                    <a href="{% url 'users' %}"
+                       class="text-white d-block {% if '/users/' in request.path %}font-weight-bold{% endif %}">
+                        Users
+                    </a>
+                </div>
+                {% endif %}
+
+                <div class="col-12  col-md-2">
+                    <a href="{% url 'dashboard_category' %}"
+                       class="text-white d-block {% if request.path == '/dashboard/category/' %}font-weight-bold{% endif %}">
+                        Categories
+                    </a>
+                </div>
+
+                <div class="col-12  col-md-2">
+                    <a href="{% url 'dashboard_blog' %}"
+                       class="text-white d-block {% if request.path == '/dashboard/blog/' %}font-weight-bold{% endif %}">
+                        Blogs
+                    </a>
+                </div>
+
+                <div class="col-12 col-md-2">
+                    <a href="{% url 'user_logout' %}" class="text-white d-block">
+                        Logout
+                    </a>
+                </div>
+
+            </div>
+        </div>
+    </div>
+
+    <!-- ===== MAIN CONTENT ===== -->
+    <div class="row">
+        <div class="col-12">
+
+            <div class="top-bar mt-4">
+                <h4>Hey, {{ user }} 👋</h4>
+                <small class="text-muted">Manage your blog content easily</small>
+            </div>
+
+            {% block dashboardcontent %}
+            {% endblock %}
+
+        </div>
+    </div>
+    
+
+</div>
+
+
+</body>
+</html>

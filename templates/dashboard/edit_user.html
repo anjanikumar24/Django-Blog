@@ -1,0 +1,108 @@
+{% extends "dashboard/dashboard_base.html" %}
+
+{% block dashboardcontent %}
+
+<div class="container">
+    {% if perms.auth.view_user %}
+    <div class="row justify-content-center">
+        <div class="col-md-8">
+
+            <div class="card p-4">
+                <h4 class="mb-4">Edit User</h4>
+
+                <form method="POST">
+                    {% csrf_token %}
+
+                    <!-- First Name -->
+                    <div class="form-group">
+                        <label>First Name</label>
+                        <input type="text" name="first_name" class="form-control"
+                               value="{{ user_obj.first_name }}" required>
+                    </div>
+
+                    <!-- Last Name -->
+                    <div class="form-group">
+                        <label>Last Name</label>
+                        <input type="text" name="last_name" class="form-control"
+                               value="{{ user_obj.last_name }}" required>
+                    </div>
+
+                    <!-- Username -->
+                    <div class="form-group">
+                        <label>Username</label>
+                        <input type="text" name="username" class="form-control"
+                               value="{{ user_obj.username }}" required>
+                    </div>
+
+                    <!-- Email -->
+                    <div class="form-group">
+                        <label>Email</label>
+                        <input type="email" name="email" class="form-control"
+                               value="{{ user_obj.email }}" required>
+                    </div>
+
+                    <!-- Password (optional) -->
+                    <div class="form-group">
+                        <label>New Password (optional)</label>
+                        <input type="password" name="password" class="form-control"
+                               placeholder="Leave blank to keep current password">
+                    </div>
+
+                    <!-- Roles -->
+                    <div class="form-group">
+                        <label>User Role</label><br>
+
+                        <div class="form-check form-check-inline">
+                            <input class="form-check-input" type="checkbox" name="is_staff"
+                                   {% if user_obj.is_staff %}checked{% endif %}>
+                            <label class="form-check-label">Staff</label>
+                        </div>
+
+                        <div class="form-check form-check-inline">
+                            <input class="form-check-input" type="checkbox" name="is_superuser"
+                                   {% if user_obj.is_superuser %}checked{% endif %}>
+                            <label class="form-check-label">Superuser</label>
+                        </div>
+                    </div>
+
+                    <!-- Active Status -->
+                    <div class="form-group">
+                        <label>Account Status</label><br>
+
+                        <div class="form-check form-check-inline">
+                            <input class="form-check-input" type="radio" name="is_active"
+                                   value="True"
+                                   {% if user_obj.is_active %}checked{% endif %}>
+                            <label class="form-check-label">Active</label>
+                        </div>
+
+                        <div class="form-check form-check-inline">
+                            <input class="form-check-input" type="radio" name="is_active"
+                                   value="False"
+                                   {% if not user_obj.is_active %}checked{% endif %}>
+                            <label class="form-check-label">Inactive</label>
+                        </div>
+                    </div>
+
+                    <!-- Buttons -->
+                    <div class="mt-4">
+                        <button type="submit" class="btn btn-warning">
+                            <i class="fas fa-save"></i> Update User
+                        </button>
+
+                        <a href="{% url 'users' %}" class="btn btn-secondary ml-2">
+                            Cancel
+                        </a>
+                    </div>
+
+                </form>
+            </div>
+
+        </div>
+    </div>
+    {% else %}
+    You Are Not Allowed For This Page
+    {% endif %}
+</div>
+
+{% endblock %}

@@ -1,0 +1,80 @@
+{% extends "base.html" %}
+
+ {% block content %}   
+{% for fea in feature_blog %}
+{% if forloop.first %}    
+<div class="jumbotron p-3 p-md-5 text-white rounded bg-dark" style="background-image: url('{{fea.featured_image.url}}');background-blend-mode: overlay;background-size:cover;">
+    <div class="col-md-8 px-0">
+      <h1 class="display-4 font-italic">{{fea.title}}</h1>
+      <p class="lead my-3">{{fea.short_description}}</p>
+      <p class="lead mb-0"><a href="{% url 'one_blog' fea.slug %}" class="text-white font-weight-bold">Continue reading...</a></p>
+    </div>
+  </div>
+  {% endif %}
+{% endfor %}
+
+<h3 class="text-uppercase text-warning" style="letter-spacing:2px;">Feature Post</h3>
+  <div class="row mb-2">
+    {% for fea in feature_blog %}
+    {% if not forloop.first %}
+    <div class="col-md-6">
+      <div class="card border-0" >
+        <div class="card-body">
+          <h3><a class="text-dark" href="{% url 'one_blog' fea.slug %}">{{fea.title}}</a></h3>
+          <small class="mb-1 text-muted">{{fea.updated_at | timesince}} | {{fea.author}}</small>
+          <p class="card-text">{{fea.blog_body}}</p>
+        </div>
+      </div>
+    </div>
+    {% endif %}
+    {% endfor %}
+  </div>
+  <hr>
+
+
+<h3 class="text-uppercase text-warning" style="letter-spacing:2px;">Recent Post</h3>
+  <main role="main" class="container p-0">
+    <div class="row">
+       
+      <div class="col-md-8 blog-main">
+ {% for post in post_blog %}
+        <div class="blog-post">
+          <h2 class="blog-post-title"><a class="text-dark" href="{% url 'one_blog' post.slug %}">{{post.title}}</a></h2>
+          <p class="blog-post-meta">{{post.updated_at}} by {{post.author}}</p>
+
+          <p class="short_description"> {{post.short_description}}</p>
+         
+          <p>{{post.blog_body}}</p>
+         
+          
+        </div>
+        {% endfor %}
+        <!-- /.blog-post -->
+
+      </div>
+      
+      <!-- /.blog-main -->
+
+      <aside class="col-md-4 blog-sidebar">
+        <div class="p-3 mb-3 bg-light rounded">
+          <h4 class="font-italic">{{abouts.about_title}}</h4>
+          <p class="mb-0">{{abouts.about_description}}</p>
+        </div>
+
+        <div class="p-3">
+          <h4 class="font-italic">Follow Us</h4>
+          <ol class="list-unstyled">
+            {% for sc in socials %}
+            <li><a target="blank" href= "{{sc.social_link}}">{{sc.social_name}}</a></li>
+            {% endfor %}
+          </ol>
+        </div>
+      </aside><!-- /.blog-sidebar -->
+
+    </div><!-- /.row -->
+
+  </main><!-- /.container -->
+
+</div>
+
+{% endblock %}

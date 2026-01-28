@@ -1,0 +1,26 @@
+{% extends "dashboard/dashboard_base.html" %}
+
+{% block dashboardcontent %}
+            <div class="container">
+                <div class="row">
+
+                    <!-- Total Categories -->
+                    <div class="col-md-4">
+                        <div class="card stat-card p-4 mb-4">
+                            <p>Total Categories</p>
+                            <h2>{{category_count}}</h2>
+                        </div>
+                    </div>
+
+                    <!-- Total Blogs -->
+                    <div class="col-md-4">
+                        <div class="card stat-card p-4 mb-4">
+                            <p>Total Blogs</p>
+                            <h2>{{blog_count}}</h2>
+                        </div>
+                    </div>
+
+                </div>
+            </div>
+
+            {% endblock %}
